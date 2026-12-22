@@ -1,4 +1,4 @@
-![Pravel Throttler: rate limits for each client and route](assets/banner.png)
+![Pravel Throttler: rate limits for each client and route](https://raw.githubusercontent.com/praveldev/throttler/main/assets/banner.png)
 
 # Pravel Throttler
 
@@ -6,12 +6,12 @@
 [![License: MIT OR Apache-2.0](https://img.shields.io/badge/license-MIT%20OR%20Apache--2.0-blue.svg)](#license)
 [![Rust 1.100+](https://img.shields.io/badge/rust-1.100%2B-orange.svg)](Cargo.toml)
 
-> **Status: in development and not ready for production.** `pravel-throttler` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. It is not on crates.io, and its API may change before 1.0.
+> **Status: in development and not ready for production.** `pravel-throttler` is an extension of [Pravel](https://github.com/praveldev/pravel), a Rust framework with the structure of NestJS. Its API may change before 1.0.
 
 `pravel-throttler` is the counterpart of `@nestjs/throttler`. Each limit counts for each client and route, and a client over it gets 429. Every Rust block on this page is a doctest.
 
 ```toml
-pravel-throttler = { git = "https://github.com/praveldev/throttler" }
+pravel-throttler = "0.1.0"
 ```
 
 **An `APP_GUARD` protects gateways and connected microservices only with `inherit_app_config(true)`** (microservices, [gateways](https://github.com/praveldev/websockets)).

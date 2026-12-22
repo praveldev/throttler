@@ -8,8 +8,8 @@ description: "Rate limiting for Pravel (Rust), the counterpart of @nestjs/thrott
 ## Install
 
 ```toml
-pravel = { git = "https://github.com/praveldev/pravel" }
-pravel-throttler = { git = "https://github.com/praveldev/throttler" }
+pravel = "0.1.0"
+pravel-throttler = "0.1.0"
 ```
 
 Or `pravel add pravel-throttler`. No features.
