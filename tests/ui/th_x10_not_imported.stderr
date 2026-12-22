@@ -1,0 +1,35 @@
+error[E0277]: this module does not provide `ThrottlerService<Limits>`
+   --> tests/ui/th_x10_not_imported.rs:25:56
+    |
+ 25 | #[module(providers = [{ provide: APP_GUARD, use_class: ThrottlerGuard<Limits> }])]
+    |                                                        ^^^^^^^^^^^^^^ `ThrottlerService<Limits>` is not available here
+    |
+help: the trait `Resolve<ThrottlerService<Limits>, _>` is not implemented for `__PravelAppModuleScope`
+   --> tests/ui/th_x10_not_imported.rs:26:12
+    |
+ 25 | #[module(providers = [{ provide: APP_GUARD, use_class: ThrottlerGuard<Limits> }])]
+    | ---------------------------------------------------------------------------------- in this attribute macro expansion
+ 26 | pub struct AppModule;
+    |            ^^^^^^^^^
+    = note: add `ThrottlerService<Limits>` to `providers`, or import a module that exports it
+    = note: pravel's own `Reflector` is taken by value, without `Arc`, and needs no provider
+    = help: the following other types implement trait `ResolveAll<S, V>`:
+              `()` implements `ResolveAll<S, ()>`
+              `(A,)` implements `ResolveAll<S, (VA,)>`
+              `(A, B)` implements `ResolveAll<S, (VA, VB)>`
+              `(A, B, C)` implements `ResolveAll<S, (VA, VB, VC)>`
+              `(A, B, C, D)` implements `ResolveAll<S, (VA, VB, VC, VD)>`
+              `(A, B, C, D, E)` implements `ResolveAll<S, (VA, VB, VC, VD, VE)>`
+              `(A, B, C, D, E, F)` implements `ResolveAll<S, (VA, VB, VC, VD, VE, VF)>`
+              `(A, B, C, D, E, F, G)` implements `ResolveAll<S, (VA, VB, VC, VD, VE, VF, VG)>`
+            and $N others
+    = note: required for `Arc<ThrottlerService<Limits>>` to implement `ResolveFrom<__PravelAppModuleScope, _>`
+    = note: required for `(Arc<ThrottlerService<Limits>>,)` to implement `ResolveAll<__PravelAppModuleScope, (_,)>`
+note: required by a bound in `pravel::inject`
+   --> $PRAVEL/crates/core/src/injector.rs:148:22
+    |
+145 | pub async fn inject<T, S, V>(scope: &S) -> Result<T>
+...
+148 |     T::Dependencies: ResolveAll<S, V>,
+    |                      ^^^^^^^^^^^^^^^^ required by this bound in `inject`
+    = note: this error originates in the attribute macro `module` (in Nightly builds, run with -Z macro-backtrace for more info)

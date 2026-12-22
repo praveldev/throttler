@@ -1,0 +1,15 @@
+error[E0107]: missing generics for struct `ThrottlerGuard`
+ --> tests/ui/th_x11_no_marker.rs:7:56
+  |
+7 | #[module(providers = [{ provide: APP_GUARD, use_class: ThrottlerGuard }])]
+  |                                                        ^^^^^^^^^^^^^^ expected 1 generic argument
+  |
+note: struct defined here, with 1 generic parameter: `O`
+ --> src/guard.rs
+  |
+  | pub struct ThrottlerGuard<O: ModuleOptions<Options = ThrottlerOptions>> {
+  |            ^^^^^^^^^^^^^^ -
+help: add missing generic argument
+  |
+7 | #[module(providers = [{ provide: APP_GUARD, use_class: ThrottlerGuard<O> }])]
+  |                                                                      +++

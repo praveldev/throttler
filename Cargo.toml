@@ -1,0 +1,64 @@
+[workspace]
+resolver = "3"
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/praveldev/throttler"
+
+[workspace.dependencies]
+pravel = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
+pravel-testing = { git = "https://github.com/praveldev/pravel", version = "=0.1.0" }
+pravel-websockets = { git = "https://github.com/praveldev/websockets", version = "=0.1.0" }
+serde_json = "1"
+tokio = "1.55"
+tracing = "0.1.45"
+trybuild = "1"
+tracing-subscriber = { version = "0.3.24", default-features = false, features = ["fmt"] }
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_docs = "deny"
+
+[workspace.lints.clippy]
+unwrap_used = "deny"
+expect_used = "deny"
+panic = "deny"
+todo = "deny"
+unimplemented = "deny"
+unreachable = "deny"
+indexing_slicing = "deny"
+
+[package]
+name = "pravel-throttler"
+description = "Rate limits for pravel, the counterpart of @nestjs/throttler"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+readme = "README.md"
+keywords = ["rate-limit", "throttle", "security", "web", "nestjs"]
+categories = ["web-programming"]
+rust-version.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+pravel.workspace = true
+# Networks of `trusted_proxies`.
+ipnet = "2.12"
+sha2 = "0.11"
+tokio = { workspace = true, features = ["time"] }
+tracing.workspace = true
+
+[dev-dependencies]
+pravel-testing.workspace = true
+# The test of gateways over a socket (TH-40).
+pravel-websockets.workspace = true
+serde_json.workspace = true
+tokio = { workspace = true, features = ["io-util", "macros", "net", "rt", "rt-multi-thread", "sync", "test-util", "time"] }
+tracing-subscriber.workspace = true
+trybuild.workspace = true
