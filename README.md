@@ -11,7 +11,7 @@
 `pravel-throttler` is the counterpart of `@nestjs/throttler`. Each limit counts for each client and route, and a client over it gets 429. Every Rust block on this page is a doctest.
 
 ```toml
-pravel-throttler = "0.2.0"
+pravel-throttler = "0.3.0"
 ```
 
 **An `APP_GUARD` protects gateways and connected microservices only with `inherit_app_config(true)`** (microservices, [gateways](https://github.com/praveldev/websockets)).
